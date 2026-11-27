@@ -27,3 +27,18 @@ shape the connector is glued to), but another tool may resolve them differently.
 
 **Fix.** In the generator of the sample decks: give the slide number placeholder and the tables free ids, then
 regenerate the decks (their `.expected.md` stay valid).
+
+## FML
+
+### PPTX-D-7 — `AddPowerpointSlide` ignores its `slideIndex`  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-pptx#26](https://github.com/openflexo-team/openflexo-pptx/issues/26)
+
+**Symptom.** `AddPowerpointSlide` accepts a `slideIndex` binding, but the new slide is always appended at the end of the
+slideshow: `execute` calls `receiver.addSlide()` and never reads the index (the code says so in a comment).
+
+**What is verified (2026-11-26, read).** `AddPowerpointSlide.execute`. Recorded in the former `KNOWN_ISSUES.md` (2025, "FML
+surface").
+
+**Direction.** Move the new slide with `XMLSlideShow.setSlideOrder` after creating it, and assert its position in an
+`AutomatedTests` script; or remove the binding.

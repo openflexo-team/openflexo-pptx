@@ -1,7 +1,8 @@
 # openflexo-pptx — Backlog
 
 Features and evolutions to develop in openflexo-pptx. Known bugs go to `KNOWN_DEFECTS.md` (identifiers `PPTX-D-<n>`),
-not here; the assumed debt of the 2025 modernization is still listed in `KNOWN_ISSUES.md`.
+not here. The assumed debt of the 2025 modernization, formerly in `KNOWN_ISSUES.md`, is now PPTX-D-7,
+PPTX-F-9 to PPTX-F-12 and the limitations listed in the README.
 
 Identifiers are stable and never reused: `PPTX-F-<n>`. Reference them from commits and from other entries.
 
@@ -116,6 +117,15 @@ selection of the application unchanged.
 **Left.** The visuals are minimal on purpose: the exact rendering of the overlay will follow the screens of the FreeModellingEditor.
 The contextual menu was not tried in the running application.
 
+### PPTX-F-12 — Review the wizards and inspectors after the XSLF migration  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-pptx#27](https://github.com/openflexo-team/openflexo-pptx/issues/27)
+
+**Problem.** `pptx-ta-ui` was migrated to XSLF (`XMLSlideShow`, `XSLFSlide.draw(...)`), but its wizards and inspectors were not
+reviewed: what each one covers, and whether every role and action has an inspector.
+
+**Origin.** The former `KNOWN_ISSUES.md` (2025, "UI").
+
 ## Model
 
 ### PPTX-F-2 — Reflect every element of the sample decks  ·  `DONE`
@@ -145,7 +155,7 @@ the slide view where the element has a location, and a `.fmlscript` use case.
 starts and 120 ends glued), 12 tables and 388 cells, 12 charts and 18 series, 1776 paragraphs (97 bulleted), 60 slides
 with notes; the slide view is built without error for the 106 slides.
 
-**Left.** See `KNOWN_ISSUES.md` (paragraphs of table cells, masters and layouts, labels of connectors) and PPTX-D-1.
+**Left.** PPTX-F-10 (paragraphs of table cells, masters and layouts…), the labels of connectors (README, limitations) and PPTX-D-1.
 
 ### PPTX-F-3 — Draw the charts  ·  `DONE`
 
@@ -234,6 +244,16 @@ through a rank among siblings sharing an id) is found again from its URI.
 
 **Left.** Each slide editor makes Diana load its layout manager inspector group again (`InspectedLayoutManagerSpecifications`, about 0.2 s per editor, more for the first one): to be shared, in Diana.
 
+### PPTX-F-10 — Reflect the PowerPoint elements still skipped  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-pptx#28](https://github.com/openflexo-team/openflexo-pptx/issues/28)
+
+**Problem.** Since PPTX-F-2 every element of the sample decks is reflected, but some kinds absent from them are skipped (logged at
+`FINE`): SmartArt, OLE objects, media, ink, the paragraphs of table cells (a cell only exposes its text), and the slide masters,
+layouts and themes (only `layoutName` is read).
+
+**Origin.** The former `KNOWN_ISSUES.md` (2025, "Format & model coverage").
+
 ## FML runtime errors
 
 ### PPTX-F-8 — The pptx adapter raises typed FML errors instead of returning null after a warning or a printed stack  ·  `DONE`
@@ -249,3 +269,26 @@ through a rank among siblings sharing an id) is found again from its URI.
 - `SelectPowerpointSlide`, `SelectPowerpointShape`: a null slideshow is an `FMLNullReferenceError` (an empty result before).
 
 **Verified (2026-11-16).** pptx-ta-test 12 green; ECJ compiles pptx-ta. No new test.
+
+## FML surface
+
+### PPTX-F-9 — Set the title of a slide  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-pptx#29](https://github.com/openflexo-team/openflexo-pptx/issues/29)
+
+**Problem.** `PowerpointSlide.getTitle()` reads the title placeholder, but there is no `setTitle()`: a title can only be written
+as a text box (`addTextBox(...)`).
+
+**Origin.** The former `KNOWN_ISSUES.md` (2025, "Format & model coverage").
+
+## Refactoring
+
+### PPTX-F-11 — A single model-slot level  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-pptx#30](https://github.com/openflexo-team/openflexo-pptx/issues/30)
+
+**Problem.** The modernization of 2025 kept two levels, `PowerpointModelSlot` (abstract) and `BasicPowerpointModelSlot`
+(declared to FML), with a single concrete slot. Merging them simplifies the adapter; the FML name `BasicPowerpointModelSlot` must
+keep working in existing VirtualModels.
+
+**Origin.** The former `KNOWN_ISSUES.md` (2025, "FML surface").
