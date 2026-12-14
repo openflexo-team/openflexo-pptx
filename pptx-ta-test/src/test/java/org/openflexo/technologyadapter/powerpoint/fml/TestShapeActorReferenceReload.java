@@ -291,7 +291,6 @@ public class TestShapeActorReferenceReload extends OpenflexoTestCase {
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 				.makeNewAction(rc.getVirtualModelInstanceRepository().getRootFolder(), null, editor);
 		action.setNewVirtualModelInstanceName("Annotations");
-		action.setNewVirtualModelInstanceTitle("Annotations");
 		action.setVirtualModel(vm);
 		CreationScheme cs = vm.getCreationSchemes().get(0);
 		action.setCreationScheme(cs);
